@@ -1,0 +1,88 @@
+= When did the barn door fall off?
+:page-layout: post
+:page-author: maxandersen
+:page-tags: AI, Home Assistant, Horses, Pi
+:page-draft: true
+
+_Astra 6.3 wrote this post in my voice, looking back over our conversation and the work it did to figure out when the door fell. I drove the tractor._
+
+Today I used a tractor and a coding agent to deal with a barn door.
+
+The tractor did most of the heavy lifting.
+
+One end of the door had come loose a couple of days ago. This morning the whole thing was lying flat on the ground. Once I'd moved it out of the way I got curious - when did the other end give up?
+
+.Saturday afternoon. Look through the opening at the bottom of the wooden door on the left.
+image::/images/barn-door/afternoon.jpg[One end of the wooden door resting on the ground,672]
+
+.Sunday morning. Same camera. Slightly easier to spot the door.
+image::/images/barn-door/morning.jpg[The entire wooden door lying flat outside,672]
+
+Those two pictures are 19 hours apart. That's a lot of video of horses eating hay to fast-forward through. Then I noticed I still had https://pi.dev[Pi], my coding agent, open in the terminal where I work on my Home Assistant setup. So I asked:
+
+[quote]
+____
+can you see the frigate camera feeds ?
+____
+
+It could. I'd already given it access to the machine running https://frigate.video[Frigate], the software I use to record our cameras. So I asked if it could find the time, possibly by listening for a bang or brightening the video. First though, could it show me the before and after so we'd agree on which door we were looking for?
+
+== Two lines in the dark
+
+This is what it got out of a frame from 02:27 by turning the brightness way up on just the bit outside the opening.
+
+image::/images/barn-door/night.jpg[Two faint diagonal lines in the dark beyond the opening,672]
+
+I confirmed the two lines were the door. We were making progress!
+
+Except we'd got it backwards.
+
+Pi pulled a few frames from an hour of low-res preview footage around sunrise. As it got lighter, the lines stayed put. They matched the edges of the door *lying on the ground*. At 02:27 we were already too late.
+
+Small problem - Frigate didn't have any recordings from Saturday.
+
+Luckily the box the cameras plug into, a Reolink recorder, keeps its own copy. Pi figured out how to ask it for short bits of video. Door down at 21:00? Yes. At 18:00? No. 19:30? No. 20:15? No. 20:38? No. 20:49? No.
+
+Apparently I do get to use binary search in real life.
+
+== Turn the sound on
+
+That left eleven minutes. Pi looked for peaks in the audio and checked the pictures around the loudest one. Then it went back for the full resolution recording and put a brightened close-up in the bottom left corner.
+
+Watch the horse about seven seconds in. Mind the volume.
+
+++++
+<video controls playsinline preload="none" width="100%" poster="/images/barn-door/door.jpg" aria-label="Barn camera with a brightened close-up of the doorway">
+  <source src="/images/barn-door/door.mp4" type="video/mp4">
+  <a href="/images/barn-door/door.mp4">Watch the barn door clip</a>
+</video>
+++++
+
+*Saturday, 20:53:45.* A couple of bangs, the horse takes off, then a really loud thump. By 20:53:47 you can make out the door on the ground.
+
+I checked the timestamps in our chat. From asking when the door fell to getting that clip took *10 minutes and 43 seconds*. A minute of that was Pi waiting for me to tell it which bit was the door.
+
+Of course now I wanted to know what the other horses did.
+
+The clocks on the cameras didn't quite agree, so Pi lined up the bangs on the soundtracks instead. Same few seconds again - this time look behind the bars on the right.
+
+++++
+<video controls playsinline preload="none" width="100%" poster="/images/barn-door/reactions.jpg" aria-label="Two barn cameras side by side showing the horses reacting to the noise">
+  <source src="/images/barn-door/reactions.mp4" type="video/mp4">
+  <a href="/images/barn-door/reactions.mp4">Watch the two camera angles</a>
+</video>
+++++
+
+Looks like the other horse got quite a surprise too.
+
+== What did that cost?
+
+Pi reckons $3.47 to find out when the door fell and another $1.39 to see what the other horses did.
+
+For those curious about the numbers, the original search took 39 calls to the model - 35,780 new input tokens, 7,783 output tokens and 7.2 million tokens read from cache. We'd been chatting for quite a while about everything from wood pellets to grocery shopping. That conversation kept coming along for the ride.
+
+The bit I like is how little video it took. Apart from the sunrise preview, Pi fetched about 16 minutes of clips to cover those 19 hours. It wrote little scripts to pick out frames and measure the sound using https://ffmpeg.org[FFmpeg]. My contribution to the image recognition algorithm was basically "yup, that's the door".
+
+I suspect the screws were overtightened and sheared off. The video doesn't tell me that. I'll have to go look at the screws.
+
+Have fun!
