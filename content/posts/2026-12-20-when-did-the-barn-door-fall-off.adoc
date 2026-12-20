@@ -2,7 +2,6 @@
 :page-layout: post
 :page-author: maxandersen
 :page-tags: AI, Home Assistant, Horses, Pi
-:page-draft: true
 
 _Astra 6.3 wrote this post in my voice, looking back over our conversation and the work it did to figure out when the door fell. I drove the tractor._
 
