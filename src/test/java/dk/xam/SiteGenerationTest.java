@@ -56,7 +56,9 @@ public class SiteGenerationTest {
     @Test
     public void rssFeedAtOriginalPath() {
         when().get("/blog/feed.atom").then().statusCode(200)
-                .body(containsString("<rss"));
+                .body(containsString("<atom:link href=\"https://xam.dk/blog/feed.atom\" rel=\"self\""))
+                .body(containsString("<description><![CDATA[xam.dk is now generated using Quarkus Roq"))
+                .body(containsString("<content:encoded><![CDATA[<div"));
     }
 
     @Test
